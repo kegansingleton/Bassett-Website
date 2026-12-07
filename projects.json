@@ -1,0 +1,29 @@
+[
+ {
+  "title": "AVCF Utility Lines Replacement",
+  "client": "State of Colorado, Department of Corrections",
+  "location": "Arkansas Valley Correctional Facility, Ordway, CO",
+  "market": "",
+  "status": "In progress",
+  "description": "Site-wide replacement of utility water lines, plus brine system and heating-water pump upgrades.",
+  "photo": ""
+ },
+ {
+  "title": "Westcliffe Expansion",
+  "client": "Sangre de Cristo Electric Association",
+  "location": "Westcliffe, CO",
+  "market": "",
+  "status": "In progress",
+  "description": "Expansion of Sangre de Cristo Electric Association's Westcliffe facility.",
+  "photo": ""
+ },
+ {
+  "title": "La Vista Pump Station",
+  "client": "City of Pueblo",
+  "location": "Pueblo, CO",
+  "market": "",
+  "status": "Completed",
+  "description": "Standby generator installation at the City of Pueblo's La Vista pump station.",
+  "photo": ""
+ }
+]
