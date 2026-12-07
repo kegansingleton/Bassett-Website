@@ -1,0 +1,29 @@
+# Rebuilds projects.json (the public Projects page) from the portal's Jobs list.
+# Runs every hour and whenever someone presses "Run workflow" on the Actions tab.
+# Signs in to Microsoft 365 with GitHub's OIDC token (no secrets stored); the Entra app "Bassett Website Sync" trusts this repo's main branch.
+name: Sync projects from portal
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/sync_projects.py
+        env:
+          TENANT_ID: 7643d540-d645-4db3-8fa0-2b7cda58f1c3
+          CLIENT_ID: e8031882-484e-450a-b4db-2ec54f6ffad1
+          SITE_ID: bassettconstruction.sharepoint.com,e5756065-b3f7-4e7d-9c91-d6a9141ede40,2b596060-eb59-42eb-9644-1b09905d012c
+      - name: Commit if anything changed
+        run: |
+          git config user.name "bassett-sync"
+          git config user.email "sync@users.noreply.github.com"
+          git add projects.json img/projects || true
+          git diff --cached --quiet || (git commit -m "Update projects from portal" && git push)
